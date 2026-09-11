@@ -1,0 +1,11 @@
+MPFR adaptive certificate PASSED
+precision bits:             256
+trapezoid panels:           4000
+analytic quadrature error:  3.5864072916666665e-08
+cells visited:              595
+cells pruned:               298
+maximum depth:              23
+largest point upper bound:  0.058212883635230132 at (0.44775390625, 0.0712890625)
+smallest pruning margin:    8.4277705231228239e-09
+certified global bound:     L(a,b) <= 0.058213000000000001
+UGC hardness ratio:         118590464878885/143151448765848 = 0.828426578293753

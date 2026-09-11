@@ -1,0 +1,10 @@
+cc (Debian 14.2.0-19) 14.2.0
+Linux localhost 6.18.35 #1 SMP Mon Aug 31 18:10:37 UTC 2026 x86_64 GNU/Linux
+FLT_RADIX=2
+DBL_MANT_DIG=53
+FLT_EVAL_METHOD=0
+FE_TONEAREST_active=1
+MPFR version: 4.2.2
+Python version: 3.13.5
+Command: cc -O2 -std=c11 -Wall -Wextra verify_dicut_0828427_mpfr.c -l:libmpfr.so.6 -lgmp -lm -o verify_dicut
+Fast-math: not enabled

@@ -1,0 +1,114 @@
+{
+  "prepared_on": "2026-09-11",
+  "source_archive": {
+    "filename": "concave_roofs_recovery_hardness_arxiv_source.zip",
+    "sha256": "5a5ddbf4bc3803189e54fbc1bccd0190a64b72281a193a237ac5e19c56715eb0"
+  },
+  "source_pdf": {
+    "filename": "concave_roofs_recovery_hardness.pdf",
+    "sha256": "35d61e49e89536e4eea569db36860e6ccdf38e8c2c6d067e4775464abcb673f1",
+    "pages": 67
+  },
+  "certificate_origin": "anc/explicit_input_hardness/",
+  "certificate_files_copied_unchanged": [
+    "README.md",
+    "SHA256SUMS",
+    "compile_2026_09_11.txt",
+    "environment_2026_09_11.txt",
+    "exact_parameters_2026_09_11.txt",
+    "mpfr_min_local.h",
+    "replay_2026_09_11.txt",
+    "verify_dicut_0828427_mpfr.c",
+    "verify_dicut_0828427_mpfr_output.txt",
+    "verify_exact_parameters.py"
+  ],
+  "original_manifest_sha256": "16a92643ba25ccea23696027db0ab9289ce20648feb56a2fbf5a78c0a68ce561",
+  "internal_manifest_records": [
+    {
+      "path": "README.md",
+      "sha256": "1b663a11ae51307706159ce8fbf974308bce0b09ae761fd9ba39ea73d5776218",
+      "matches": true
+    },
+    {
+      "path": "compile_2026_09_11.txt",
+      "sha256": "eafffb94f77cdac82ee414eb603c97e3aa1f1b989fb5ae37e1494557c932e99d",
+      "matches": true
+    },
+    {
+      "path": "environment_2026_09_11.txt",
+      "sha256": "b1707845eb1737d57a389060b1619ce8b72b88476e7601de34bef6f6b9009592",
+      "matches": true
+    },
+    {
+      "path": "exact_parameters_2026_09_11.txt",
+      "sha256": "9fa9368172c5793e990cfc6506cdb3df691b4b25febe3a618f43803331bb56ec",
+      "matches": true
+    },
+    {
+      "path": "mpfr_min_local.h",
+      "sha256": "b9f0ba2d98304622f0cdd5f301c87d262d13dc98a8c5dcd11429d8586181e4c9",
+      "matches": true
+    },
+    {
+      "path": "replay_2026_09_11.txt",
+      "sha256": "d4a2e5562f0585979c85249ba49830543e013f844eb6b10b3d156a1c4b11c3d5",
+      "matches": true
+    },
+    {
+      "path": "verify_dicut_0828427_mpfr.c",
+      "sha256": "61db7210779c4f9234dc8556302b732b5b741775a405275d864ecd92c50243b3",
+      "matches": true
+    },
+    {
+      "path": "verify_dicut_0828427_mpfr_output.txt",
+      "sha256": "d4a2e5562f0585979c85249ba49830543e013f844eb6b10b3d156a1c4b11c3d5",
+      "matches": true
+    },
+    {
+      "path": "verify_exact_parameters.py",
+      "sha256": "44cd2495df2ce2efd554ab909e158694c5590044e86a93a7fb1c5d60b48f2892",
+      "matches": true
+    }
+  ],
+  "pdf_excerpt": {
+    "source_pages": [
+      61,
+      62,
+      63
+    ],
+    "pixel_and_text_checks": [
+      {
+        "source_page": 61,
+        "excerpt_page": 1,
+        "same_pixels": true,
+        "same_text": true
+      },
+      {
+        "source_page": 62,
+        "excerpt_page": 2,
+        "same_pixels": true,
+        "same_text": true
+      },
+      {
+        "source_page": 63,
+        "excerpt_page": 3,
+        "same_pixels": true,
+        "same_text": true
+      }
+    ]
+  },
+  "publication_preparation_checks": [
+    "SHA-256 verification",
+    "Byte comparison to source archive",
+    "PDF excerpt pixel/text comparison"
+  ],
+  "mathematical_verifiers_run_for_this_publication_preparation": false,
+  "remote_repository_created": false,
+  "remote_release_verified": false,
+  "license_added": false,
+  "remarks": [
+    "Existing 2026-09-11 Gaussian and parameter replays were copied; they were not executed again.",
+    "No Lean or arity-four mathematical proof project was executed.",
+    "No account name or invented remote commit is embedded in the uploaded proof snapshot."
+  ]
+}

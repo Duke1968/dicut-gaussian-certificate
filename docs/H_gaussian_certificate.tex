@@ -1,0 +1,185 @@
+\section{Computer-assisted Gaussian certificate}\label{hard:app:certificate}
+
+Define
+\begin{equation}\label{hard:eq:L}
+ H_G(a,b):=\Psi(a,b)-\frac{64713}{100000}
+ \left(\frac{a}{1000000}+\frac{999999b}{1000000}\right).
+\end{equation}
+The target in Proposition~\ref{hard:prop:gaussian-certificate} is
+\begin{equation}\label{hard:eq:L-target}
+ H_G(a,b)\le\frac{58213}{1000000}
+ \qquad((a,b)\in[0,1]^2).
+\end{equation}
+
+\subsection{Integral formula and uniform remainder}
+
+For interior $a,b$, set $x=\Phi^{-1}(a)$ and $y=\Phi^{-1}(b)$.  Plackett's
+identity \citep{Plackett1954} gives, for $\rho<0$,
+\begin{equation}\label{hard:eq:plackett}
+ D_\rho(a,b)=a(1-b)+\int_\rho^0
+ \frac{\exp\!\left[-\dfrac{x^2-2rxy+y^2}{2(1-r^2)}\right]}
+ {2\pi\sqrt{1-r^2}}\,dr.
+\end{equation}
+Let the integrand be $g(r)$, put $d=1-r^2$, and define
+\[
+ U=\frac{x+y}{\sqrt{2(1+r)}},
+ \qquad
+ V=\frac{x-y}{\sqrt{2(1-r)}}.
+\]
+Writing $\ell=\log g$ gives
+\[
+ \ell'=\frac r d+\frac{U^2}{2(1+r)}-\frac{V^2}{2(1-r)},
+\]
+and
+\[
+ \ell''=\frac{1+r^2}{d^2}
+ -\frac{U^2}{(1+r)^2}-\frac{V^2}{(1-r)^2}.
+\]
+All correlations in \eqref{hard:eq:correlations} lie in $[-151/200,0]$.  With
+\[
+ r_0=\frac{151}{200},\qquad
+ d_0=1-r_0^2=\frac{17199}{40000},\qquad
+ h_0=1-r_0=\frac{49}{200},
+\]
+the identities $g''=g[(\ell')^2+\ell'']$,
+$\sup_t t^2e^{-t^2/2}=2/e$, and
+$\sup_t t^4e^{-t^2/2}=16/e^2$ imply
+\begin{align*}
+ |g''(r)|\le{}&\frac1{2\pi\sqrt{d_0}}
+ \left[
+  \frac{3r_0^2}{d_0^2}
+  +\frac{3(16/e^2)}{4h_0^2}
+  +\frac{3(16/e^2)}4\right.\\
+ &\left.\hspace{24mm}
+  +\frac{1+r_0^2}{d_0^2}
+  +\frac{2/e}{h_0^2}+\frac2e
+ \right]
+ <14.421<16.
+\end{align*}
+The $4000$-panel composite trapezoidal rule therefore has uniform error at
+most
+\begin{equation}\label{hard:eq:trap-error}
+ \frac{16(151/200)^3}{12\cdot4000^2}
+ \approx3.5864072917\times10^{-8}
+\end{equation}
+for each Gaussian term.
+
+\subsection{Monotone derivative enclosure}
+
+The exact derivatives are
+\begin{align*}
+ \partial_1D_\rho(a,b)
+ &=1-\Phi\!\left(
+   \frac{\Phi^{-1}(b)-\rho\Phi^{-1}(a)}{\sqrt{1-\rho^2}}
+  \right),\\
+ \partial_2D_\rho(a,b)
+ &=-\Phi\!\left(
+   \frac{\Phi^{-1}(a)-\rho\Phi^{-1}(b)}{\sqrt{1-\rho^2}}
+  \right),
+\end{align*}
+and, on the diagonal,
+\[
+ \frac d{dt}D_\rho(t,t)
+ =1-2\Phi\!\left(
+  \sqrt{\frac{1-\rho}{1+\rho}}\,\Phi^{-1}(t)
+ \right).
+\]
+For $\rho<0$, every displayed derivative is nonincreasing in each of its profile
+coordinates (antitone).  Both components of $\nabla H_G$ are therefore antitone.  On a
+rectangle, the verifier evaluates $H_G$ at the center, integrates endpoint
+derivative enclosures along both coordinate orders, and takes the smaller
+valid variation bound.
+
+Here a Gaussian quantile is $\Phi^{-1}(a)$. The MPFR library provides
+multiple-precision floating-point arithmetic with specified rounding modes;
+binary64 refers to floating-point arithmetic with a 53-bit significand.
+The replay uses round-to-nearest binary64 arithmetic and compiles without
+unsafe reassociation or fast-math options.
+Gaussian quantiles are located by 220 bisection steps at 256-bit precision.
+The integral is evaluated with MPFR arithmetic, directed output rounding, the
+analytic error \eqref{hard:eq:trap-error}, and an outward $10^{-12}$ allowance at
+every density node.  The derivative enclosures use a further $10^{-9}$
+outward allowance for conversion of quantiles and Gaussian arguments to
+binary64 before the final MPFR CDF evaluation.  These allowances dominate the
+corresponding conversion and roundoff errors over the implemented depth cap
+and correlation interval; they are recorded explicitly in the verifier
+rather than inferred from platform defaults.
+
+For completeness, the domination can be checked uniformly.  At subdivision
+depth at most $40$, every interior profile coordinate passed to the quantile
+routine lies in $[2^{-41},1-2^{-41}]$, so its normal quantile lies in
+$[-8,8]$.  The 220-step MPFR bisection and final binary64 conversion give
+absolute quantile error below $4\times10^{-15}$.  If $g$ denotes the density
+in \eqref{hard:eq:plackett}, completing the square gives, uniformly for
+$r\in[-151/200,0]$,
+\[
+ |\partial_xg|,\ |\partial_yg|
+ \le \frac{e^{-1/2}}{2\pi d_0}<0.225.
+\]
+Thus the $10^{-12}$ density allowance dominates quantile conversion and
+binary64 base-term errors.  The round-to-nearest operations internal to each
+256-bit MPFR density evaluation, including the stored values of $\pi$ and the
+quadrature node, contribute less than $10^{-70}$ in absolute value: on the
+stated domain all algebraic intermediates are bounded, the denominator is at
+least $2\pi\sqrt{d_0}$, and fewer than 40 correctly rounded operations are
+performed.  The same precision makes CDF roundoff negligible relative to the
+quantile-conversion bound.
+
+The verifier stores the right-hand side of
+\eqref{hard:eq:trap-error} in binary64; it is below the exact rational remainder by
+less than $2\times10^{-24}$.  The $10^{-12}$ node allowance contributes at
+least
+\[
+ |\rho_{BB}|10^{-12}=\frac{933}{9067}10^{-12}>10^{-13}
+\]
+to every computed Gaussian integral, and hence covers this deficit as well as
+the preceding density-evaluation errors.  Using binary64 unit roundoff
+$2^{-53}$,
+$|x|,|y|\le8$, and $\sqrt{1-\rho^2}\ge\sqrt{d_0}>0.65$, direct propagation
+through each derivative argument gives error below $10^{-12}$.  Since
+$\sup_z\Phi'(z)=1/\sqrt{2\pi}<0.4$ and the CDF truncation beyond $12$ is
+below $2\times10^{-33}$, the $10^{-9}$ derivative allowance is conservative.
+
+\subsection{Recorded certificate}
+
+The supplied run produced the values below. A new replay for the merged
+version, using the unchanged C source and header, reproduced them.
+\begin{center}
+\begin{tabular}{@{}lr@{}}
+\toprule
+precision & 256 bits\\
+trapezoidal panels & 4,000\\
+stored quadrature addend & $3.5864072916666665\times10^{-8}$\\
+cells visited & 595\\
+cells pruned & 298\\
+maximum subdivision depth & 23\\
+largest point upper bound & $0.058212883635230132$\\
+location of largest point bound & $(0.44775390625,0.0712890625)$\\
+smallest final pruning margin & $8.4277705\times10^{-9}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\par\medskip\noindent
+The verifier's binary64 comparison target is
+$0.058213000000000001$, which exceeds the exact rational
+$58213/1000000$ by less than $9\times10^{-19}$.  The smallest reported
+pruning margin is greater than $8.42\times10^{-9}$.  We additionally allow $10^{-12}$ for binary64 assembly of each final
+cell bound. The endpoint derivative formulas are bounded in absolute value
+by two, the cell widths are at most one, and the assembly uses fewer than
+50 arithmetic operations with intermediate absolute values below 16.
+With unit roundoff $2^{-53}$, their total absolute error is below
+$10^{-12}$, including the final subtraction. This allowance is smaller
+than the recorded pruning margin even after accounting for the comparison
+target's rounding. Every cell therefore remains below the exact rational
+target $58213/1000000=0.058213$.  This proves
+\eqref{hard:eq:L-target}.  The files
+\texttt{verify\_dicut\_0828427\_mpfr.c},
+\texttt{mpfr\_min\_local.h}, and
+\texttt{verify\_dicut\_0828427\_mpfr\_output.txt} reproduce and record this
+certificate. In the C source and its output, \texttt{L} denotes $H_G$.
+All four original verification files are included at
+\path{anc/explicit_input_hardness/}; its README records the compilation
+and replay commands. The accompanying exact-arithmetic script checks
+all rational test parameters and derived ratios and was also rerun for
+this merged version. The new transcript and environment record are
+included alongside the unchanged original output.

@@ -1,0 +1,6 @@
+verify_dicut_0828427_mpfr.c:37:21: warning: ‘LIP_B’ defined but not used [-Wunused-const-variable=]
+   37 | static const double LIP_B = 74371.0/50000.0;
+      |                     ^~~~~
+verify_dicut_0828427_mpfr.c:36:21: warning: ‘LIP_A’ defined but not used [-Wunused-const-variable=]
+   36 | static const double LIP_A = 41129.0/50000.0;
+      |                     ^~~~~
