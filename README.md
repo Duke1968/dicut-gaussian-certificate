@@ -75,9 +75,16 @@ Use the repository's versioned release together with its full commit identifier
 and the checksum of the named release ZIP. `CITATION.cff` supplies the software
 title, author, and proposed version; it does not assert a DOI or a release date.
 
-## License status
+## License
 
-The supplied Gaussian-verification snapshot contains no software license
-statement. This package preserves that status and makes no additional license
-grant. Licensing of the independent MPFR and GMP libraries is separate; their
-library sources or binaries are not bundled here.
+The original verifier code authored for this project is licensed under
+the MIT License; see LICENSE.
+
+Third-party code and dependencies retain their respective licenses.
+The MIT License does not override any existing third-party notices.
+
+The manuscript PDF and LaTeX extracts in docs/ are excluded from this
+software license.
+
+Please cite the accompanying paper and the version of the certificate
+used in your work.
