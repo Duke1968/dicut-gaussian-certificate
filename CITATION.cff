@@ -6,7 +6,8 @@ authors:
   - family-names: "Du"
     given-names: "Donglei"
     orcid: "https://orcid.org/0000-0003-0111-8572"
-version: "1.0.0"
+version: "1.0.1"
+date-released: 2027-01-01
 abstract: >-
   MPFR-based verifier, analytical proof excerpts, exact test parameters,
   and recorded replays for the affine two-type Gaussian soundness inequality
@@ -16,3 +17,6 @@ keywords:
   - Gaussian soundness
   - computer-assisted proof
   - MPFR
+
+repository-code: "https://github.com/Duke1968/dicut-gaussian-certificate"
+license: MIT

@@ -1,5 +1,9 @@
 # Gaussian soundness certificate for cardinality-constrained Max-DiCut
 
+## Archival edition v1.0.1
+
+This edition preserves the [v1.0.0 verifier, parameters and transcripts](https://github.com/Duke1968/dicut-gaussian-certificate/tree/v1.0.0) for [Appendices H and I](https://arxiv.org/abs/2610.04027v1). The MIT license covers the original verifier code. The manuscript extracts retain their separate terms.
+
 **Author:** Donglei Du  
 **Prepared snapshot version:** 1.0.0
 
@@ -73,7 +77,7 @@ These commands do not invoke either of the article's other verification projects
 
 Use the repository's versioned release together with its full commit identifier
 and the checksum of the named release ZIP. `CITATION.cff` supplies the software
-title, author, and proposed version; it does not assert a DOI or a release date.
+title, author and archival version.
 
 ## License
 
