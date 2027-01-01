@@ -1,5 +1,7 @@
 # Gaussian soundness certificate for cardinality-constrained Max-DiCut
 
+[Zenodo v1.0.1](https://doi.org/10.5281/zenodo.25870940) · [Tagged source](https://github.com/Duke1968/dicut-gaussian-certificate/tree/v1.0.1) · [Citation metadata](CITATION.cff)
+
 ## Archival edition v1.0.1
 
 This edition preserves the [v1.0.0 verifier, parameters and transcripts](https://github.com/Duke1968/dicut-gaussian-certificate/tree/v1.0.0) for [Appendices H and I](https://arxiv.org/abs/2610.04027v1). The MIT license covers the original verifier code. The manuscript extracts retain their separate terms.
@@ -74,6 +76,8 @@ unused-constant compiler warnings are recorded in the compilation transcript.
 These commands do not invoke either of the article's other verification projects.
 
 ## Version citation
+
+The [version 1.0.1 archive](https://doi.org/10.5281/zenodo.25870940) preserves the verifier and certificates from [commit cbca544a](https://github.com/Duke1968/dicut-gaussian-certificate/tree/cbca544a2f248558f6303590214485f15562b7d4).
 
 Use the repository's versioned release together with its full commit identifier
 and the checksum of the named release ZIP. `CITATION.cff` supplies the software
